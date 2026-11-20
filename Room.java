@@ -11,6 +11,15 @@ public class Room implements Serializable {
 	private Room [] Directions;
 	//private Item item= null;
 	private Map<String, Item> item = new HashMap<>();
+	private Map<String, NPC> People = new HashMap<>();
+
+	public Map<String, NPC> getPeople() {
+		return People;
+	}
+
+	public void setPeople(NPC N, String people) {
+		People.put(people, N);
+	}
 	private static Map<String, Room> save = new HashMap<>();
 	public Room (String n, String p ) {
 		Name = n; //NAME OF ROOM

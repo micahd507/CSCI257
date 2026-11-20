@@ -60,6 +60,8 @@ public class World {
 		attic.setifOpen(false);
 		garage.setifOpen(false);
 		
+		NPC joseph = new joseph();
+		livingRoom.setPeople(joseph,"joseph");
 		return livingRoom;
 		
 	}

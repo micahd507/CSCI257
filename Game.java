@@ -2,6 +2,7 @@ package game;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 import java.io.File;
 import java.io.FileInputStream;
@@ -340,6 +341,23 @@ public class Game {
 					//current_Item.use();
 					Game.print("read what?");
 				break;
+			case "TALK":
+				if (parts.length < 2) {
+	                print("Talk to who? Are yu seeing things again");
+	            } else {
+	            	Map<String, NPC> inroom = Location.getPeople();
+	            	for(String person : inroom.keySet()) {
+	            		if(person.equals(parts[1].toLowerCase())) {
+	            			NPC target = inroom.get(person);
+	 	            	   target.talk();
+	            		}else {
+	            			Game.print("You dont see them in the room");
+	            		}
+	            		
+	            	}
+
+	            }
+	            break;
 	            ///
 	        case "EXIT":
 	        case "QUIT":
