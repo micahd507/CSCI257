@@ -53,6 +53,9 @@ public class World {
 		attic.setItem("safe",safe);
 		safe.setweight(true);
 		
+		Item dollars = new Item("money");
+		kitchen.setItem("money" , dollars);
+		
 		Item mysteriousorb = new Item("mysteriousorb");
 		kitchen.setItem("mysterious orb" , mysteriousorb);
 		//Open or closed
@@ -62,6 +65,9 @@ public class World {
 		
 		NPC joseph = new joseph();
 		livingRoom.setPeople(joseph,"joseph");
+		NPC fred = new fred();
+		kitchen.setPeople(fred,"fred");
+		 NPC.NPCS = new NPC[] {fred,joseph};
 		return livingRoom;
 		
 	}

@@ -230,7 +230,7 @@ public class Game {
 	        return true;
 	    }
 
-	    String[] parts = cleaned.split(" ", 2);
+	    String[] parts = cleaned.split(" "); //, 2)I CHANGED THIS
 	    String word = parts[0].toUpperCase();
 
 	    switch (word) {
@@ -358,6 +358,38 @@ public class Game {
 
 	            }
 	            break;
+			case "GIVE":
+				//give0 FRED1 MONEY2 
+				boolean ownItem = false;
+				NPC person = null;
+				Item givenItem = null;
+				for(Item n: Storage) {
+					if(parts[2].equals(n.getItem())) {
+						ownItem = true;
+						 givenItem = n;
+					}
+				}
+				for(NPC P: NPC.NPCS) {
+					if(P.getNpc_Name().toLowerCase().equals(parts[1].toLowerCase())) {
+						person = P;
+					}
+				}
+				if(ownItem && person != null) {
+					person.give(givenItem);
+					Game.print("AAAAAAAH");
+				}else if(!ownItem && person == null) {
+					Game.print("Its just not your day huh man");
+				
+				}else if(!ownItem) {
+					Game.print("You dont even own " + parts[2]);
+				}else if(person == null) {
+					Game.print("#WHODAT");
+				}else {
+					Game.print("NO way");
+				}
+				
+				
+				break;
 	            ///
 	        case "EXIT":
 	        case "QUIT":
