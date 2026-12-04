@@ -1,4 +1,4 @@
-package game;
+package WizardBusiness;
 
 import java.io.Serializable;
 

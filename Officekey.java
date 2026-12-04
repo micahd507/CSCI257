@@ -1,4 +1,4 @@
-package game;
+package WizardBusiness;
 
 public class Officekey extends Item{
 	private boolean usedKey;

@@ -1,4 +1,10 @@
-package game;
+package WizardBusiness;
+import java.io.File;
+import java.util.Scanner;
+
+
+
+//import game.Room;
 
 public class World {
 
@@ -32,42 +38,50 @@ public class World {
 		//garage
 		garage.addExit(kitchen, 2);
 		//Items
+		// Items
+
 		Officekey officekey = new Officekey();
-		bedRoom.setItem("officekey",officekey);
+		bedRoom.setItem("officekey", officekey);
+
 		Tool tool = new Tool();
-		livingRoom.setItem("tool",tool);
+		livingRoom.setItem("tool", tool);
+
 		Item musicbox = new Item("music Box");
-		livingRoom.setItem("music Box",musicbox);
-		
+		livingRoom.setItem("music Box", musicbox);
+
 		Item couch = new Item("couch");
-		livingRoom.setItem("couch",couch);
+		livingRoom.setItem("couch", couch);
 		couch.setweight(true);
-		
-		Item flashlight = new Item("flashlight");
-		kitchen.setItem("flashlight",flashlight);
-		
+
+		// Kitchen
+		flashlight flashlight = new flashlight();
+		kitchen.setItem("flashlight", flashlight);
+
 		Item knife = new Item("knife");
-		kitchen.setItem("knife",knife);
-		
-		Item safe = new safe();
-		attic.setItem("safe",safe);
-		safe.setweight(true);
-		
+		kitchen.setItem("knife", knife);
+
 		Item dollars = new Item("money");
-		kitchen.setItem("money" , dollars);
-		
+		kitchen.setItem("money", dollars);
+
 		Item mysteriousorb = new Item("mysteriousorb");
-		kitchen.setItem("mysterious orb" , mysteriousorb);
-		//Open or closed
+		kitchen.setItem("mysterious orb", mysteriousorb);
+		// OFFICE
+
+		journal journal = new journal();
+		office.setItem("journal", journal);
+		// Attic
+		safe safe = new safe();
+		attic.setItem("safe", safe);
+		safe.setweight(true);
+
+		// NPCs
+		dad fred = new dad();
+		kitchen.setPeople(fred, "fred");
+
+		NPC.NPCS = new NPC[] {fred};
 		office.setifOpen(false);
 		attic.setifOpen(false);
-		garage.setifOpen(false);
-		
-		NPC joseph = new joseph();
-		livingRoom.setPeople(joseph,"joseph");
-		NPC fred = new fred();
-		kitchen.setPeople(fred,"fred");
-		 NPC.NPCS = new NPC[] {fred,joseph};
+		garage.setifOpen(true);
 		return livingRoom;
 		
 	}

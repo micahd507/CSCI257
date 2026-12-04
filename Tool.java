@@ -1,4 +1,4 @@
-package game;
+package WizardBusiness;
 
 public class Tool extends Item{
 		private boolean usedTool;

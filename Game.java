@@ -1,4 +1,4 @@
-package game;
+package WizardBusiness;
 import java.util.ArrayList;
 import java.util.function.Consumer;
 import java.util.HashMap;
@@ -12,25 +12,69 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 public class Game {
+	public static boolean gameWon = false;
 	private static Consumer<String> output = System.out::println;
 	private static Room Location = World.buildWorld(); //Players Location
 	public static HashMap<String, String> rooms = new HashMap<>();
 	protected static ArrayList<Item> Storage = new ArrayList<>();
-	public static void takeItem(String name) {
-		if(Location.getItem(name).getItem() == null) {
-			Game.print("There is nothing to take fatty");
-		
-		}else if(!(name.equals(Location.getItem(name).getItem()))){
-		Game.print("There is no " + name + " here big boi" );	
-		}else if(Location.getItem(name).isheavy() == true) {
-			Game.print("You can't lift the " + name + "!");
-			
-		}else {
-			Storage.add(Location.getItem(name));
-			Game.print("You take the " + Location.getItem(name) + " and carry it with you!");
-			Location.removeItem(name);
-		}
+	public static boolean atticLit = false;
+
+	public static boolean hasItem(String name) {
+	    for (Item item : Storage) {
+	        if (item.getItem().equalsIgnoreCase(name)) {
+	            return true;
+	        }
+	    }
+	    return false;
 	}
+
+
+public static void takeItem(String name) {
+
+    Item found = Location.getItem(name.toLowerCase());
+
+    if (found == null) {
+        Game.print("There is nothing to take here.");
+        return;
+    }
+
+    if (found.isheavy()) {
+        Game.print("You can't lift the " + name + "!");
+        return;
+    }
+
+    Storage.add(found);
+    Location.removeItem(name.toLowerCase());
+
+    Game.print("You take the " + found.getItem()
+            + " and carry it with you!");
+
+    // WIN CONDITION
+    if (found.getItem().equalsIgnoreCase("phone")) {
+
+        gameWon = true;
+
+        Game.print("");
+        Game.print("==================================");
+        Game.print(" 		YOU GOT YOUR PHONE!");
+        Game.print("==================================");
+
+        Game.print("You grab your phone and immediately");
+        Game.print("check your notifications.");
+
+        Game.print("...");
+        Game.print("...");
+        Game.print("...");
+
+        Game.print("0 notifications.");
+
+        Game.print("Congratulations. You wasted your entire afternoon getting your phone bacl");
+        Game.print("entire afternoon getting your phone");
+        
+        Game.print("THE END");
+    }
+}
+
 	public static void destoMap() {
 		try {
 			Scanner fileScan = new Scanner(new File("room_descriptions.txt"));
@@ -39,7 +83,7 @@ public class Game {
 				String name = fileScan.nextLine();
 				String des = fileScan.nextLine();
 				while(!des.equals("#")) {
-					Des += des;
+					Des += des + "\n";
 					des = fileScan.nextLine();
 				}
 				rooms.put(name,Des);
@@ -224,7 +268,17 @@ public class Game {
 	}
 
 	public static boolean executeCommand(String command) {
-	    String cleaned = command.trim().replaceAll("\\s+", " ");
+		if (gameWon) {
+		    if (command.trim().equalsIgnoreCase("exit")
+		            || command.trim().equalsIgnoreCase("quit")) {
+		        print("You put your phone away. Finally.");
+		        return false;
+		    }
+
+		    print("You already got your phone back. Go touch grass.");
+		    return true;
+		}
+		String cleaned = command.trim().replaceAll("\\s+", " ");
 	    
 	    if (cleaned.isEmpty()) {
 	        return true;
@@ -306,14 +360,21 @@ public class Game {
 					Game.print("Use what?");
 				break;
 			case "OPEN":
-				Item current_item = null;
-				if(parts.length == 2) {
-				 current_item = Location.getItem(parts[1]);
-				current_item.open();
-				}else {
-					Game.print("Open what");
-				}
-				break;
+
+			    if (parts.length < 2) {
+			        print("Open what?");
+			        break;
+			    }
+
+			    Item current_item = Location.getItem(parts[1].toLowerCase());
+
+			    if (current_item == null) {
+			        print("You don't see that here.");
+			    } else {
+			        current_item.open();
+			    }
+
+			    break;
 			case "CLOSE":
 				 current_item = null;
 				if(parts.length == 2) {
@@ -342,54 +403,58 @@ public class Game {
 					Game.print("read what?");
 				break;
 			case "TALK":
-				if (parts.length < 2) {
-	                print("Talk to who? Are yu seeing things again");
-	            } else {
-	            	Map<String, NPC> inroom = Location.getPeople();
-	            	for(String person : inroom.keySet()) {
-	            		if(person.equals(parts[1].toLowerCase())) {
-	            			NPC target = inroom.get(person);
-	 	            	   target.talk();
-	            		}else {
-	            			Game.print("You dont see them in the room");
-	            		}
-	            		
-	            	}
 
-	            }
-	            break;
+			    if (parts.length < 2) {
+			        print("Talk to who?");
+			        break;
+			    }
+
+			    Map<String, NPC> inroom = Location.getPeople();
+
+			    NPC target = inroom.get(parts[1].toLowerCase());
+
+			    if (target != null) {
+			        target.talk();
+			    } else {
+			        print("You don't see them in the room.");
+			    }
+
+			    break;
 			case "GIVE":
-				//give0 FRED1 MONEY2 
-				boolean ownItem = false;
-				NPC person = null;
-				Item givenItem = null;
-				for(Item n: Storage) {
-					if(parts[2].equals(n.getItem())) {
-						ownItem = true;
-						 givenItem = n;
-					}
-				}
-				for(NPC P: NPC.NPCS) {
-					if(P.getNpc_Name().toLowerCase().equals(parts[1].toLowerCase())) {
-						person = P;
-					}
-				}
-				if(ownItem && person != null) {
-					person.give(givenItem);
-					Game.print("AAAAAAAH");
-				}else if(!ownItem && person == null) {
-					Game.print("Its just not your day huh man");
-				
-				}else if(!ownItem) {
-					Game.print("You dont even own " + parts[2]);
-				}else if(person == null) {
-					Game.print("#WHODAT");
-				}else {
-					Game.print("NO way");
-				}
-				
-				
-				break;
+
+			    if (parts.length < 3) {
+			        Game.print("Give what to who?");
+			        break;
+			    }
+
+			    boolean ownItem = false;
+			    NPC person = null;
+			    Item givenItem = null;
+
+			    for (Item n : Storage) {
+			        if (parts[2].equalsIgnoreCase(n.getItem())) {
+			            ownItem = true;
+			            givenItem = n;
+			            break;
+			        }
+			    }
+
+			    for (NPC p : NPC.NPCS) {
+			        if (p.getNpc_Name().equalsIgnoreCase(parts[1])) {
+			            person = p;
+			            break;
+			        }
+			    }
+
+			    if (ownItem && person != null) {
+			        person.give(givenItem);
+			    } else if (!ownItem) {
+			        Game.print("You don't even own that item.");
+			    } else {
+			        Game.print("You don't see that person.");
+			    }
+
+			    break;
 	            ///
 	        case "EXIT":
 	        case "QUIT":

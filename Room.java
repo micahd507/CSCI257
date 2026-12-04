@@ -1,9 +1,10 @@
-package game;
+package WizardBusiness;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import WizardBusiness.Game;
 public class Room implements Serializable {
 	private String Name = "";
 	private boolean isOpen = true;
